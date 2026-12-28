@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://deojkocyw4dsm"]
+
+[ext_resource type="Script" uid="uid://dc6it1gbtx6yv" path="res://scripts/world/tree_visual.gd" id="1"]
+
+[node name="Tree" type="Node3D" unique_id=815763376]
+script = ExtResource("1")

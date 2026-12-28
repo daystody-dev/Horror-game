@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://clmps2yhcwp2e"]
+
+[ext_resource type="Script" uid="uid://dslmeahf23mx5" path="res://scripts/enemies/monster_ai.gd" id="1"]
+[ext_resource type="Script" uid="uid://cc7tdaqm0oubd" path="res://scripts/visuals/monster_visual.gd" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="MonsterShape"]
+radius = 0.48
+height = 2.05
+
+[node name="Monster" type="CharacterBody3D" unique_id=1199653161]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2001678319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+shape = SubResource("MonsterShape")
+
+[node name="MonsterVisual" type="Node3D" parent="." unique_id=329810388]
+script = ExtResource("2")

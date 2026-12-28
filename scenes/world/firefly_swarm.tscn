@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d4a6px0ejewie"]
+
+[ext_resource type="Script" uid="uid://dpm31jxykm64k" path="res://scripts/world/firefly_swarm.gd" id="1"]
+
+[node name="FireflySwarm" type="Node3D" unique_id=1688609821]
+script = ExtResource("1")

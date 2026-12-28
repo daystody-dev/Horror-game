@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dh67xo06s44mt"]
+
+[ext_resource type="Script" uid="uid://bhgfv42n406ra" path="res://scripts/world/flora_patch.gd" id="1"]
+
+[node name="FloraPatch" type="Node3D" unique_id=2010238857]
+script = ExtResource("1")

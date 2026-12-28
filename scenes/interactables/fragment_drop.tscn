@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dvgbk7eu0kkyk"]
+
+[ext_resource type="Script" uid="uid://vi5p084mxkla" path="res://scripts/interactables/fragment_drop.gd" id="1"]
+
+[sub_resource type="CylinderShape3D" id="FragmentCollision"]
+height = 0.8
+radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="FragmentMaterial"]
+albedo_color = Color(0.54, 0.85, 1, 1)
+metallic = 0.35
+roughness = 0.22
+emission_enabled = true
+emission = Color(0.13, 0.48, 0.8, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="CylinderMesh" id="FragmentMesh"]
+top_radius = 0.0
+bottom_radius = 0.22
+height = 0.5
+radial_segments = 6
+
+[node name="LostFragment" type="StaticBody3D" unique_id=1866726650]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=263226377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("FragmentCollision")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1800174715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+
+[node name="Shard" type="MeshInstance3D" parent="Visual" unique_id=848383096]
+material_override = SubResource("FragmentMaterial")
+mesh = SubResource("FragmentMesh")
+
+[node name="Glow" type="OmniLight3D" parent="Visual" unique_id=538582038]
+light_color = Color(0.25, 0.68, 1, 1)
+light_energy = 0.5
+omni_range = 2.2

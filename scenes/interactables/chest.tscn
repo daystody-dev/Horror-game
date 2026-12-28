@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cagbqx54b7453"]
+
+[ext_resource type="Script" uid="uid://bqsw83rl7xpo3" path="res://scripts/interactables/chest.gd" id="1"]
+[ext_resource type="Script" uid="uid://yup1v53bvqhs" path="res://scripts/interactables/chest_visual.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="ChestShape"]
+size = Vector3(1, 0.75, 0.9)
+
+[node name="Chest" type="StaticBody3D" unique_id=1765645598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1101579284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("ChestShape")
+
+[node name="ChestVisual" type="Node3D" parent="." unique_id=1700263290]
+script = ExtResource("2")

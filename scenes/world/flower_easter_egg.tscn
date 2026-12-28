@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://deombd1r70hh4"]
+
+[ext_resource type="Script" uid="uid://bpypklyjmewx7" path="res://scripts/world/easter_flower.gd" id="1"]
+
+[node name="HiddenBloom" type="Node3D" unique_id=620004851]
+script = ExtResource("1")

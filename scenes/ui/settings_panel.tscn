@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://52eiwt2d37r1"]
+
+[ext_resource type="Script" uid="uid://cqut2ki8si5ww" path="res://scripts/ui/settings_panel.gd" id="1"]
+
+[node name="SettingsPanel" type="ScrollContainer" unique_id=2102510899]
+script = ExtResource("1")

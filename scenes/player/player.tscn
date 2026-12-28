@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://du2omjchf7b1"]
+
+[ext_resource type="Script" uid="uid://dx2letuql1a3v" path="res://scripts/player/player_controller.gd" id="1"]
+[ext_resource type="Script" uid="uid://fo84ywjxwgui" path="res://scripts/player/player_camera.gd" id="2"]
+[ext_resource type="Script" uid="uid://xx43jvdjq0ev" path="res://scripts/player/player_vitals.gd" id="3"]
+[ext_resource type="Script" uid="uid://dvgvpclsg2fvd" path="res://scripts/player/player_interactor.gd" id="4"]
+[ext_resource type="Script" uid="uid://b5llbsvxbw8p0" path="res://scripts/visuals/fox_character_visual.gd" id="5"]
+[ext_resource type="Script" uid="uid://dlc6ri6psn2rp" path="res://scripts/visuals/hand_view.gd" id="6"]
+[ext_resource type="Script" uid="uid://cpdwhbqvw7lnj" path="res://scripts/player/flashlight_system.gd" id="7"]
+[ext_resource type="Script" uid="uid://wonm62j2xp1k" path="res://scripts/player/player_fear.gd" id="8"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.34
+height = 1.7
+
+[sub_resource type="CapsuleShape3D" id="LadderSensorShape"]
+radius = 0.72
+height = 1.9
+
+[node name="Player" type="CharacterBody3D" unique_id=601580777]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1604429337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape_player")
+
+[node name="FoxVisual" type="Node3D" parent="." unique_id=42700963]
+script = ExtResource("5")
+
+[node name="HeadPivot" type="Node3D" parent="." unique_id=779815818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+script = ExtResource("2")
+
+[node name="Camera3D" type="Camera3D" parent="HeadPivot" unique_id=1345218475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, -0.52)
+current = true
+fov = 76.0
+
+[node name="Flashlight" type="SpotLight3D" parent="HeadPivot/Camera3D" unique_id=45324748]
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 2.65
+spot_range = 21.0
+spot_attenuation = 1.35
+spot_angle = 37.0
+spot_angle_attenuation = 1.7
+
+[node name="InteractionRay" type="RayCast3D" parent="HeadPivot/Camera3D" unique_id=59764415]
+target_position = Vector3(0, 0, -3.6)
+script = ExtResource("4")
+
+[node name="ViewmodelHand" type="Node3D" parent="HeadPivot/Camera3D" unique_id=346351029]
+script = ExtResource("6")
+
+[node name="Vitals" type="Node" parent="." unique_id=803800753]
+script = ExtResource("3")
+
+[node name="FlashlightSystem" type="Node" parent="." unique_id=1934016765]
+script = ExtResource("7")
+
+[node name="FearSystem" type="Node" parent="." unique_id=1349968621]
+script = ExtResource("8")
+
+[node name="LadderSensor" type="Area3D" parent="." unique_id=615510894]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LadderSensor" unique_id=1571838870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("LadderSensorShape")

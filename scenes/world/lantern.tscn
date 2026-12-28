@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cip0ptutyl3oq"]
+
+[ext_resource type="Script" uid="uid://21gr58v4w8g6" path="res://scripts/world/lantern_prop.gd" id="1"]
+
+[node name="PathLantern" type="Node3D" unique_id=1955373192]
+script = ExtResource("1")

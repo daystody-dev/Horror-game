@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://7ai74r6jwksx"]
+
+[ext_resource type="Script" uid="uid://dam14nd1vwo1x" path="res://scripts/world/poi_builder.gd" id="1"]
+
+[node name="PointOfInterest" type="Node3D" unique_id=1883112776]
+script = ExtResource("1")

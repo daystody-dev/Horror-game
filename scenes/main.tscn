@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dih5ejsbgvkvl"]
+
+[ext_resource type="Script" uid="uid://ixgra3ivhm7g" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/world.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/monster.tscn" id="4"]
+[ext_resource type="Script" uid="uid://d0ag2ylrlnwyh" path="res://scripts/core/game_manager.gd" id="5"]
+[ext_resource type="Script" uid="uid://duqjdgef2gilm" path="res://scripts/world/weather_controller.gd" id="6"]
+[ext_resource type="Script" uid="uid://dfwekg5fsens1" path="res://scripts/ui/hud_controller.gd" id="7"]
+[ext_resource type="Script" uid="uid://b8exh84wt26lr" path="res://scripts/ui/pause_menu.gd" id="8"]
+[ext_resource type="Script" uid="uid://q8tsypjf3mnk" path="res://scripts/audio/audio_manager.gd" id="9"]
+[ext_resource type="Script" uid="uid://c5e0jr3w412di" path="res://scripts/world/event_controller.gd" id="10"]
+[ext_resource type="Script" uid="uid://c6wjrt17gqalq" path="res://scripts/world/puddle_system.gd" id="11"]
+[ext_resource type="Script" uid="uid://be7t6rv0ok6nc" path="res://scripts/audio/voice_system.gd" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_ui.tscn" id="13"]
+
+[node name="Main" type="Node3D" unique_id=1637879610]
+script = ExtResource("1")
+
+[node name="World" parent="." unique_id=1468523106 instance=ExtResource("2")]
+
+[node name="Player" parent="." unique_id=225247019 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)
+
+[node name="Monster" parent="." unique_id=8300974 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.1, 18)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1491427520]
+script = ExtResource("7")
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1850374125]
+script = ExtResource("8")
+
+[node name="AudioManager" type="Node" parent="." unique_id=161557113]
+script = ExtResource("9")
+
+[node name="VoiceSystem" type="Node" parent="." unique_id=1567630339]
+script = ExtResource("12")
+
+[node name="Weather" type="Node" parent="." unique_id=544625366]
+script = ExtResource("6")
+
+[node name="PuddleSystem" type="Node" parent="." unique_id=441252609]
+script = ExtResource("11")
+
+[node name="WorldEvents" type="Node" parent="." unique_id=830138784]
+script = ExtResource("10")
+
+[node name="DialogueUI" parent="." unique_id=905308778 instance=ExtResource("13")]
+
+[node name="GameManager" type="Node" parent="." unique_id=1580536105]
+script = ExtResource("5")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bgvnnkg4gaseh"]
+
+[ext_resource type="Script" uid="uid://wqj2pfntxd3j" path="res://scripts/world/ladder_area.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="LadderAreaShape"]
+size = Vector3(1.2, 3.6, 1)
+
+[node name="LadderArea" type="Area3D" unique_id=197378134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1106021921]
+shape = SubResource("LadderAreaShape")
+
+[node name="Rung1" type="CSGBox3D" parent="." unique_id=1215131875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+size = Vector3(0.9, 0.08, 0.08)
+
+[node name="Rung2" type="CSGBox3D" parent="." unique_id=1573863902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+size = Vector3(0.9, 0.08, 0.08)
+
+[node name="Rung3" type="CSGBox3D" parent="." unique_id=1487531457]
+size = Vector3(0.9, 0.08, 0.08)
+
+[node name="Rung4" type="CSGBox3D" parent="." unique_id=1810717586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+size = Vector3(0.9, 0.08, 0.08)
+
+[node name="Rung5" type="CSGBox3D" parent="." unique_id=71055538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+size = Vector3(0.9, 0.08, 0.08)

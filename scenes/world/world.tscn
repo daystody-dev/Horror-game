@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b0qovhgh14e28"]
+
+[ext_resource type="Script" uid="uid://mci4ykfynbo2" path="res://scripts/world/world_generator.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://deojkocyw4dsm" path="res://scenes/world/tree.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://cj05qc8o7r7wc" path="res://scenes/world/safe_house.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://cagbqx54b7453" path="res://scenes/interactables/chest.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://b05w28thjcltr" path="res://scenes/interactables/trap.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://uk2b1a8loqjb" path="res://scenes/interactables/npc.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://b8hcosf3a51ka" path="res://scenes/interactables/shop.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://chfrwe0yx5o1d" path="res://scenes/interactables/goal.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://bgvnnkg4gaseh" path="res://scenes/world/ladder.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://dh67xo06s44mt" path="res://scenes/world/flora_patch.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://cip0ptutyl3oq" path="res://scenes/world/lantern.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://7ai74r6jwksx" path="res://scenes/world/poi.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://dqnehnotuu0oo" path="res://scenes/world/checkpoint.tscn" id="13"]
+[ext_resource type="PackedScene" uid="uid://deombd1r70hh4" path="res://scenes/world/flower_easter_egg.tscn" id="14"]
+[ext_resource type="Script" uid="uid://dg0vnofwq2a8e" path="res://scripts/world/mountain_ring.gd" id="15"]
+[ext_resource type="Script" uid="uid://bs8ckhehy0kw2" path="res://scripts/world/path_builder.gd" id="16"]
+[ext_resource type="Texture2D" uid="uid://d3ersqbtgf6xe" path="res://assets/textures/forest_floor.png" id="17"]
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(180, 1, 180)
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_texture = ExtResource("17")
+uv1_scale = Vector3(25, 25, 25)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+size = Vector3(180, 1, 180)
+
+[node name="World" type="Node3D" unique_id=1270890805]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1425508832]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1909235527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("GroundShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1598007471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("GroundMaterial")
+mesh = SubResource("GroundMesh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=436262753]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=121712597]
+transform = Transform3D(0.81915206, 0.26927784, -0.50643796, 0, 0.88294756, 0.46947157, 0.57357645, -0.3845686, 0.72326833, 0, 0, 0)
+light_energy = 0.8
+
+[node name="MountainRing" type="Node3D" parent="." unique_id=536389060]
+script = ExtResource("15")
+
+[node name="Paths" type="Node3D" parent="." unique_id=389283827]
+script = ExtResource("16")
+
+[node name="ProceduralContent" type="Node3D" parent="." unique_id=2017651001]
+script = ExtResource("1")
+tree_scene = ExtResource("2")
+house_scene = ExtResource("3")
+chest_scene = ExtResource("4")
+trap_scene = ExtResource("5")
+npc_scene = ExtResource("6")
+shop_scene = ExtResource("7")
+goal_scene = ExtResource("8")
+ladder_scene = ExtResource("9")
+plant_scene = ExtResource("10")
+lantern_scene = ExtResource("11")
+poi_scene = ExtResource("12")
+checkpoint_scene = ExtResource("13")
+flower_scene = ExtResource("14")
+tree_count = 32
+plant_count = 36

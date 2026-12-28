@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://r6ectlpvh2h3"]
+
+[ext_resource type="Script" uid="uid://cqmrd6hrw2iav" path="res://scripts/world/puddle.gd" id="1"]
+
+[sub_resource type="CylinderShape3D" id="PuddleShape"]
+height = 0.08
+radius = 0.82
+
+[sub_resource type="CylinderMesh" id="PuddleMesh"]
+top_radius = 0.82
+bottom_radius = 0.82
+height = 0.035
+radial_segments = 16
+
+[node name="Puddle" type="Area3D" unique_id=2056210538]
+collision_layer = 0
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=48548343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("PuddleShape")
+
+[node name="Surface" type="MeshInstance3D" parent="." unique_id=588478093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("PuddleMesh")
