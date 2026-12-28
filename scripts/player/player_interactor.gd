@@ -18,6 +18,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
     _cooldown_left=maxf(0.0,_cooldown_left-delta)
+
+    # Right mouse is also used to advance dialogue. Do not let the world
+    # interaction ray reopen the NPC dialogue on the same click.
+    var dialogue := get_tree().get_first_node_in_group("dialogue_ui") as DialogueUI
+    if dialogue != null and dialogue.is_open:
+        _clear_prompt()
+        return
+
     force_raycast_update()
     _current_target=get_collider() as Node
     var prompt:=""
@@ -40,3 +48,9 @@ func _physics_process(delta: float) -> void:
         _current_target.call("stun",default_stun_duration+stun_bonus)
         _cooldown_left=stun_cooldown
         get_tree().call_group("audio_manager","play_stun")
+
+func _clear_prompt() -> void:
+    if _last_prompt.is_empty():
+        return
+    _last_prompt=""
+    prompt_changed.emit("")

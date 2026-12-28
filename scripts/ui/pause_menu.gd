@@ -67,6 +67,7 @@ func open_pause_menu() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
     panel.show()
     _show_main_menu()
+    get_tree().call_group("audio_manager", "set_menu_mode", true)
 
 func open_upgrade_menu() -> void:
     if not paused:
@@ -117,6 +118,7 @@ func resume_game() -> void:
     panel.hide()
     get_tree().paused = false
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+    get_tree().call_group("audio_manager", "set_menu_mode", false)
 
 func _quit_game() -> void:
     get_tree().quit()
