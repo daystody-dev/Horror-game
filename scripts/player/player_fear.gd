@@ -38,4 +38,11 @@ func _process(delta: float) -> void:
         get_tree().call_group("audio_manager","set_fear",fear)
 
 func set_event_bonus(value: float) -> void:
-    event_bonus = clampf(value,0.0,0.6)
+    # Positive values raise fear during hunts; negative values let sanctuary
+    # events such as fireflies calm the player down.
+    event_bonus = clampf(value,-0.6,0.6)
+
+func calm(amount: float) -> void:
+    fear = maxf(0.0, fear - maxf(amount, 0.0))
+    panic = minf(panic, fear)
+    fear_changed.emit(fear,panic)

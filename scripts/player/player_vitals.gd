@@ -52,6 +52,12 @@ func consume(amount: float) -> void:
     stamina = maxf(0.0, stamina - amount)
     stamina_changed.emit(stamina, maximum_stamina)
 
+func restore_stamina(amount: float) -> void:
+    if is_dead:
+        return
+    stamina = minf(maximum_stamina, stamina + maxf(amount, 0.0))
+    stamina_changed.emit(stamina, maximum_stamina)
+
 func increase_maximum(amount: float) -> void:
     maximum_stamina += amount
     stamina = minf(maximum_stamina, stamina + amount)

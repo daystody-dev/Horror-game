@@ -1,0 +1,18 @@
+# Godot-generated editor state, imports and shader caches
+.godot/
+
+# Godot export output
+build/
+exports/
+*.pck
+*.zip
+
+# Operating-system and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local logs and profiling captures
+*.log
+*.prof

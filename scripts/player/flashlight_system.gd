@@ -59,6 +59,10 @@ func add_battery_cell(count: int = 1) -> void:
     battery_changed.emit(charge,reserve_cells)
     get_tree().call_group("game_manager","show_message","Найдена батарея для фонаря.")
 
+func restore_charge(amount: float) -> void:
+    charge = minf(100.0, charge + maxf(amount, 0.0))
+    _emit_state()
+
 func reload_cell() -> void:
     if reserve_cells <= 0:
         get_tree().call_group("game_manager","show_message","Запасных батарей нет.")

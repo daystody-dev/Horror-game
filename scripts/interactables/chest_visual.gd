@@ -39,4 +39,3 @@ func _show_reward() -> void:
     tween.tween_property(reward_mesh,"scale",Vector3.ONE,0.28).set_trans(Tween.TRANS_BACK)
     tween.tween_property(reward_mesh,"position:y",1.55,0.7).set_trans(Tween.TRANS_CUBIC)
     tween.tween_property(reward_mesh,"rotation:y",TAU,0.7)
-
